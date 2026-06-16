@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Montserrat", sans-serif;
+  
+  --color-brand-emerald: #004902;
+  --color-brand-gold: #755b00;
+  --color-brand-saffron: #fccc38;
+  --color-brand-ivory: #f6fbef;
+  --color-brand-dark: #181d16;
+  --color-brand-muted: #40493c;
+  --color-brand-cream: #f5f5dc;
+
+  /* Custom Functional Spacing increments used across your culinary menus */
+  --spacing-1.5: 0.375rem;
+  --spacing-2.5: 0.625rem;
+  --spacing-3.5: 0.875rem;
+  --spacing-4.5: 1.125rem;
+
+  /* Animation Utilities mapped to your sliding drawers and toast notification layers */
+  --animate-fade-in: fade-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-in: slide-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-up: scale-up 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slide-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+  }
+  @keyframes scale-up {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-brand-ivory);
+  color: var(--color-brand-dark);
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+/* Custom scrolling list animations */
+.transition-lift {
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+}
+
+.transition-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+}
+
+/* Hide scrollbar utilities referenced across the platform sliders */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
